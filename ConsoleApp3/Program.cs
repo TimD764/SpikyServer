@@ -9,7 +9,8 @@ namespace ConsoleApp3
         static void Main(string[] args)
         {
             Console.WriteLine("Hello World!");
-            TestComposite();
+            //TestComposite();
+            TestDecorator();
             Console.ReadKey();
         }
 
@@ -30,6 +31,18 @@ namespace ConsoleApp3
             allbooks.Add(new Book("Simple Book", "Book without category"));
 
             Console.WriteLine(allbooks.Display());
+        }
+
+        private static void TestDecorator()
+        {
+            Book jj = new Book("df", "dfff");
+            BookCategory allbooks = new BookCategory();
+            jj = new BookDecorator(jj, "Beautiful", "Great");
+
+            allbooks.Add(jj);
+
+            Console.WriteLine(allbooks.Display());
+
         }
     }
 

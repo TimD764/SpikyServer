@@ -31,7 +31,7 @@ namespace ConsoleApp3
             throw new InvalidOperationException("Can't apply this methon on a book");
         }
 
-        public string Display()
+        public virtual string Display()
         {
             return $"{_name} {_description}";
         }
