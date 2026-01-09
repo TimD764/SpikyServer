@@ -10,7 +10,8 @@ namespace ConsoleApp3
         {
             Console.WriteLine("Hello World!");
             //TestComposite();
-            TestDecorator();
+            // TestDecorator();
+            TestAdapter();
             Console.ReadKey();
         }
 
@@ -42,6 +43,23 @@ namespace ConsoleApp3
             allbooks.Add(jj);
 
             Console.WriteLine(allbooks.Display());
+
+        }
+
+        private static void TestAdapter()
+        {
+            Book cc = new Book("Clean Code", "Robert Martin");
+            BookCategory allbooks = new BookCategory();
+            allbooks.Add(cc);
+
+            IBookSearch search = new BookSearchAdapter(allbooks);
+
+            Console.WriteLine("Search results:");
+            Console.WriteLine(search.Search("Clean"));
+
+          
+
+           // Console.WriteLine(allbooks.Display());
 
         }
     }
