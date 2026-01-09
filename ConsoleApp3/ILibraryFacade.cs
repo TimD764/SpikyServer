@@ -12,6 +12,9 @@ namespace ConsoleApp3
         string SearchBooks(string keyword);
         string BorrowBook(string title, string user);
         string ReturnBook(string title, string user);
+
+        // Admin operation
+        void AddBook(Book book);
     }
 
 }

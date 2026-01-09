@@ -12,7 +12,8 @@ namespace ConsoleApp3
             //TestComposite();
             // TestDecorator();
             //TestAdapter();
-            TestFacade();
+            //TestFacade();
+            TestProxy();
             Console.ReadKey();
         }
 
@@ -91,6 +92,36 @@ namespace ConsoleApp3
 
 
             // Console.WriteLine(allbooks.Display());
+
+        }
+
+        private static void TestProxy()
+        {
+            BookCategory catalog = new BookCategory();
+      
+
+            ILibraryFacade realLibrary = new LibraryFacade(catalog);
+
+            // User with ADMIN role
+            ILibraryFacade adminLibrary =
+                new LibraryProxy(realLibrary, "Admin");
+
+            adminLibrary.AddBook(new Book("Clean Code", "Robert Martin"));
+
+            // User with USER role
+            ILibraryFacade userLibrary =
+                new LibraryProxy(realLibrary, "User");
+
+            Console.WriteLine(userLibrary.ShowCatalog());
+
+            try
+            {
+                userLibrary.AddBook(new Book("Unauthorized Book", "Unknown" ));
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                Console.WriteLine(ex.Message);
+            }
 
         }
     }

@@ -46,6 +46,12 @@ namespace ConsoleApp3
 
             return _loanService.ReturnBook(title, user);
         }
+
+        // Admin operation
+        public void AddBook(Book book)
+        {
+            _catalog.Add(book);
+        }
     }
 
 }
