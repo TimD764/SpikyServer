@@ -13,7 +13,8 @@ namespace ConsoleApp3
             // TestDecorator();
             //TestAdapter();
             //TestFacade();
-            TestProxy();
+            //TestProxy();
+            TestFlyweight();
             Console.ReadKey();
         }
 
@@ -36,19 +37,19 @@ namespace ConsoleApp3
             Console.WriteLine(allbooks.Display());
         }
 
-        private static void TestDecorator()
-        {
-            Book jj = new Book("df", "dfff");
-            BookCategory allbooks = new BookCategory();
-            jj = new BookDecorator(jj, "Beautiful", "Great");
-
-            allbooks.Add(jj);
-
-            Console.WriteLine(allbooks.Display());
-
-        }
-
-        private static void TestAdapter()
+        //private static void TestDecorator()
+        //{
+         //   Book jj = new Book("df", "dfff");
+          //  BookCategory allbooks = new BookCategory();
+          //  jj = new BookDecorator(jj, "Beautiful", "Great");
+//
+ //           allbooks.Add(jj);
+//
+ //           Console.WriteLine(allbooks.Display());
+//
+ //       }
+//
+//        private static void TestAdapter()
         {
             Book cc = new Book("Clean Code", "Robert Martin");
             BookCategory allbooks = new BookCategory();
@@ -65,7 +66,7 @@ namespace ConsoleApp3
 
         }
 
-
+        /*
         private static void TestFacade()
         {
             Book cc = new Book("Clean Code", "Robert Martin");
@@ -94,7 +95,8 @@ namespace ConsoleApp3
             // Console.WriteLine(allbooks.Display());
 
         }
-
+        */
+        /*
         private static void TestProxy()
         {
             BookCategory catalog = new BookCategory();
@@ -122,6 +124,35 @@ namespace ConsoleApp3
             {
                 Console.WriteLine(ex.Message);
             }
+
+        }
+        */
+        private static void TestFlyweight()
+        {
+            BookMetadataFactory metadataFactory = new BookMetadataFactory();
+
+            var cleanCodeMetadata =
+                metadataFactory.GetMetadata("Robert Martin", "Prentice Hall");
+
+            var patternsMetadata =
+                metadataFactory.GetMetadata("GoF", "Addison-Wesley");
+
+            BookCategory catalog = new BookCategory();
+
+            ILibraryFacade realLibrary = new LibraryFacade(catalog);
+
+
+            ILibraryFacade adminLibrary = new LibraryProxy(realLibrary, "Admin");
+
+
+            adminLibrary.AddBook(
+                new Book("Clean Code", "Description CleanCode", cleanCodeMetadata));
+
+            adminLibrary.AddBook(
+                new Book("Clean Architecture", "Description Clean Architecture", cleanCodeMetadata)); // SAME flyweight
+
+            adminLibrary.AddBook(
+                new Book("Design Patterns", "Description Paterns", patternsMetadata));
 
         }
     }

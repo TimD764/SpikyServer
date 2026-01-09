@@ -11,10 +11,13 @@ namespace ConsoleApp3
         protected string _name;
         protected string _description;
 
-        public Book(string name, string description) 
+        private readonly IBookMetadata _metadata;
+
+        public Book(string name, string description, IBookMetadata metadata)
         {
             _name = name;
             _description = description;
+            _metadata = metadata;
         }
 
         public virtual string Name
@@ -26,6 +29,7 @@ namespace ConsoleApp3
         {
             get { return _description; }
         }
+
         public void Add(IBookItem item)
         {
             throw new InvalidOperationException("Can't apply this methon on a book");
@@ -33,7 +37,7 @@ namespace ConsoleApp3
 
         public virtual string Display()
         {
-            return $"{_name} {_description}";
+            return $"{_name} {_description} - Author: {_metadata.Author} Publisher ({_metadata.Publisher})";
         }
 
         public IBookItem Get(int index)

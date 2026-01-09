@@ -9,7 +9,7 @@ namespace ConsoleApp3
     public class BookDecorator : Book
     {
         protected Book _book;
-        public BookDecorator(Book book, string name, string description) : base(name, description)
+        public BookDecorator(Book book, string name, string description, IBookMetadata metadata ) : base(name, description, metadata)
         {
             _book = book;
             _name = base._name;
