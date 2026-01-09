@@ -11,7 +11,8 @@ namespace ConsoleApp3
             Console.WriteLine("Hello World!");
             //TestComposite();
             // TestDecorator();
-            TestAdapter();
+            //TestAdapter();
+            TestFacade();
             Console.ReadKey();
         }
 
@@ -60,6 +61,36 @@ namespace ConsoleApp3
           
 
            // Console.WriteLine(allbooks.Display());
+
+        }
+
+
+        private static void TestFacade()
+        {
+            Book cc = new Book("Clean Code", "Robert Martin");
+            Book c4 = new Book("Design Patterns", "Great4");
+            BookCategory catalog= new BookCategory();
+            catalog.Add(cc);
+            catalog.Add(c4);
+
+
+            ILibraryFacade library = new LibraryFacade(catalog);
+
+            Console.WriteLine("=== Catalog ===");
+            Console.WriteLine(library.ShowCatalog());
+
+            Console.WriteLine("=== Search ===");
+            Console.WriteLine(library.SearchBooks("Clean"));
+
+            Console.WriteLine("=== Borrow ===");
+            Console.WriteLine(library.BorrowBook("Clean Code", "Alice"));
+
+            Console.WriteLine("=== Return ===");
+            Console.WriteLine(library.ReturnBook("Clean Code", "Alice"));
+
+
+
+            // Console.WriteLine(allbooks.Display());
 
         }
     }
